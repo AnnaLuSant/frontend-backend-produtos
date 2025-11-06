@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de produtos</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        h1{
+            font-family: 'tahoma';
+            font-size: 30pt;
+            text-align: center;
+        }
+        table{
+            width: 90vw;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        th{
+            background-color: rgba(190, 0, 79, 0.534);
+            color: rgb(255,255, 255);
+            font-family: 'tohama';
+            padding: 10px;
+        }
+        td{
+            font-family: 'tohama';
+            font-size: 11pt;
+            padding: 10px;
+        }
+        tr{
+            transition: ease 1s;
+        }
+        tr:hover{
+            background-color: rgb(177, 93, 255);
+        }
+        td img{
+            width: 20px;
+            height: 20px;
+            margin-left: 60px;
+        }
+        td:nth-child(5){
+            display: flex;
+            justify-content: space-around;
+            align-content: center;
+        }
+        h3:nth-child(2){
+            font-family: 'Lucida Sans';
+            font-size: 15pt;
+            margin-left: 100px;
+            border-bottom: 1px solid rgb(160, 0, 107);
+            margin-bottom: 20px;
+        }
+        form{
+            width: 70vw;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 30px;
+            background-color: rgba(235, 101, 183, 0.589);
+        }
+        input,select{
+            padding: 10px;
+            font-size: 12pt;
+            width: 23%;
+        }
+        input[type=submit]{
+            background-color: rgb(253, 111, 199);
+            color: rgb(0, 0, 0);
+            border: 0;
+            transition: ease 0.5s;
+        }
+        input[type=submit]:hover{
+            background-color: rgb(255, 97, 189);
+            color: rgb(255, 175, 235);
+            cursor: pointer;
+            border-radius: 10px;
+
+        }
+        h3:nth-child(4){
+            text-align: center;
+            margin-top: 50px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid silver;
+            font-family: 'tahoma';
+            font-size: 20pt;
+        }
+    </style>
+</head>
+<body>
+    <h1>Gerenciar Produtos</h1>
+
+    <h3> Cadastrar Produtos</h3>
+    <form action="/adicionar" method="post">
+        <input type="text" name="nome" placeholder="Nome do Produto">
+        <select name="tipo" id="">
+            <option value="Selecione">Selecione um tipo</option>
+            <option value="Alimento">Alimento</option>
+            <option value="Bebida">Bebida</option>
+            <option value="Limpeza">Limpeza</option>
+            <option value="Beleza">Beleza</option>
+        </select>
+        <input type="Number" name = "preco" placeholder="Preço" step="0.01" min="0.0" max="500.00" value="0.0">
+        <input type="submit" value="Gravar">
+    </form>
+
+    <h3> Produtos Cadastrados </h3>
+
+    <table>
+        <tr>
+            <th>Id</th>
+            <th>Nome do Produto</th>
+            <th>Tipo</th>
+            <th>Preço</th>
+            <th>Editar | Apagar</th>
+        </tr>
+        {% for p in produtos %}
+        <tr>
+            <td>{{p.id}}</td>
+            <td>{{p.Nome}}</td>
+            <td>{{p.Tipo}}</td>
+            <td>{{p.Preco}}</td>
+            <td>
+                <a href="/editar/{{p.id}}">
+                    <img src={{url_for('static', filename= 'edit.png')}}>
+                    Editar
+                </a>
+
+                <a href="/apagar/{{p.id}}">
+                    <img src={{url_for('static', filename= 'delete.png')}}>
+                    Apagar
+                </a>
+                </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
